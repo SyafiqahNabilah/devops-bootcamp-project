@@ -1,0 +1,46 @@
+name: Auto-Tick Checklist
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  update-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Update Checklist based on commit message
+        run: |
+          # Get the latest commit message
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          echo "Checking commit: $COMMIT_MSG"
+
+          # Tick Phase 0 tasks
+          if [[ "$COMMIT_MSG" == *"initial project structure"* ]]; then 
+            sed -i 's/- \[ \] \*\*Repo Setup\*\*/- [x] **Repo Setup**/' CHECKLIST.md; 
+          fi
+          if [[ "$COMMIT_MSG" == *"setup github pages deployment"* ]]; then 
+            sed -i 's/- \[ \] \*\*GitHub Pages\*\*/- [x] **GitHub Pages**/' CHECKLIST.md; 
+          fi
+          
+          # Tick Terraform tasks (Ready for your next steps)
+          if [[ "$COMMIT_MSG" == *"add terraform pipeline"* ]]; then 
+            sed -i 's/- \[ \] \*\*Terraform Pipeline\*\*/- [x] **Terraform Pipeline**/' CHECKLIST.md; 
+          fi
+          if [[ "$COMMIT_MSG" == *"setup s3 backend config"* ]]; then 
+            sed -i 's/- \[ \] \*\*Backend S3 (5%)\*\*/- [x] **Backend S3 (5%)**/' CHECKLIST.md; 
+          fi
+
+      - name: Commit and Push changes
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add CHECKLIST.md
+          # Only commit if there are changes
+          git diff --staged --quiet || git commit -m "chore: auto-tick checklist"
+          git push
