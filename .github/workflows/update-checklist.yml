@@ -9,50 +9,71 @@ permissions:
 
 jobs:
   update-checklist:
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore: auto-tick') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Update Checklist via Python
+      - name: Update checklist
+        env:
+          COMMITS: ${{ toJSON(github.event.commits.*.message) }}
         run: |
-          python3 -c '
-          import re
+          python3 - <<'PY'
+          import json, os, re
 
-          # 1. Grab the latest commit message
-          commit_msg = """${{ github.event.head_commit.message }}"""
-          print(f"Checking commit: {commit_msg}")
+          msgs = " ".join(json.loads(os.environ["COMMITS"])).lower()
+          print("Commits checked:", msgs)
 
-          # 2. Map Commit Messages to Checklist Items
           triggers = {
-              "initial project structure": "**Repo Setup**",
-              "setup github pages deployment": "**GitHub Pages**",
-              "add terraform pipeline": "**Terraform Pipeline**",
-              "add build and deploy pipeline": "**Deploy Pipeline**",
-              "setup s3 backend config": "**Backend S3 (5%)**",
-              "provision vpc and networking" : "**VPC & Networking (10%)**",
-              "configure security groups": "**Security Groups (5%)**",
-              "provision ec2 instances and eip": "**EC2 Servers (10%)**",
-              "setup controller and inventory": "**Ansible Controller (5%)**"
+              "initial project structure": "Repo Setup",
+              "setup github pages deployment": "GitHub Pages",
+              "add terraform pipeline": "Terraform Pipeline",
+              "add build and deploy pipeline": "Deploy Pipeline",
+              "setup s3 backend config": "Backend S3",
+              "provision vpc and networking": "VPC & Networking",
+              "configure security groups": "Security Groups",
+              "provision ec2 instances and eip": "EC2 Servers",
+              "setup controller and inventory": "Ansible Controller",
+              "install docker using galaxy role": "Docker Role",
+              "add multi-stage dockerfile": "App Container",
+              "push image to ecr": "Push to ECR",
+              "ensure playbook idempotency": "Idempotency",
+              "deploy prometheus with bind mount": "Prometheus",
+              "deploy grafana with named volume": "Grafana Dashboard",
+              "add grafana dashboard for metrics": "Web Server Metrics",
+              "setup dns for web server": "Domain Routing",
+              "setup tunnel for monitoring server": "Cloudflare Tunnel",
+              "lock down monitoring server ports": "Secure Access",
+              "add required urls to readme": "3 Required URLs",
+              "add step-by-step guide and screenshots": "Structured Explanation",
+              "add grafana login credentials": "Grafana Login Creds",
+              "achieve full iac coverage": "IaC Full Coverage",
+              "automate ecr push": "CI/CD Push to ECR",
+              "automate deploy to web server": "CI/CD Deploy to Web",
+              "add code formatting checks": "CI/CD Code Formatting",
+              "add terraform plan gate on pr": "GH Plan Gate on PR",
+              "configure custom domain for github pages": "GH Pages Custom Domain",
+              "use aws ssm instead of ssh": "AWS Ansible No Port 22",
+              "implement least privilege iam roles": "AWS IAM Least Privilege",
           }
 
-          # 3. Read the file
-          with open("CHECKLIST.md", "r") as f:
+          path = "CHECKLIST.md"
+          with open(path, encoding="utf-8") as f:
               content = f.read()
 
-          # 4. Check and Tick
-          for trigger, item in triggers.items():
-              if trigger in commit_msg:
-                  # Regex to find "- [ ] **Item**" and replace with "- [x] **Item**"
-                  content = re.sub(r"- \[ \] " + re.escape(item), "- [x] " + item, content)
-                  print(f"✅ Ticked {item}")
+          for trigger, label in triggers.items():
+              if trigger not in msgs:
+                  continue
+              pattern = r"- \[ \](\s+\*\*" + re.escape(label) + r"\b)"
+              content, n = re.subn(pattern, r"- [x]\1", content)
+              print(f"✅ Ticked {label}" if n else f"⚠️ Trigger hit but no unchecked item found: {label}")
 
-          # 5. Save the file
-          with open("CHECKLIST.md", "w") as f:
+          with open(path, "w", encoding="utf-8") as f:
               f.write(content)
-          '
+          PY
 
-      - name: Commit and Push changes
+      - name: Commit and push changes
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
