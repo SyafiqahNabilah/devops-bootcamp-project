@@ -14,7 +14,7 @@
 *(Follow Appendix A Order)*
 - [x] **Backend S3 (5%)**: S3 bucket + backend config.
       *(Trigger: `feat(terraform): setup s3 backend config`)*
-- [ ] **VPC & Networking (10%)**: VPC, 2 Subnets, 2 Route Tables, IGW, NAT.
+- [x] **VPC & Networking (10%)**: VPC, 2 Subnets, 2 Route Tables, IGW, NAT.
       *(Trigger: `feat(terraform): provision vpc and networking`)*
 - [ ] **Security Groups (5%)**: Public SG (80, 9100, 22), Private SG (22).
       *(Trigger: `feat(terraform): configure security groups`)*
