@@ -1,0 +1,57 @@
+name: Auto-Tick Checklist
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  update-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Update Checklist via Python
+        run: |
+          python3 -c '
+          import re
+
+          # 1. Grab the latest commit message
+          commit_msg = """${{ github.event.head_commit.message }}"""
+          print(f"Checking commit: {commit_msg}")
+
+          # 2. Map Commit Messages to Checklist Items
+          triggers = {
+              "initial project structure": "**Repo Setup**",
+              "setup github pages deployment": "**GitHub Pages**",
+              "add terraform pipeline": "**Terraform Pipeline**",
+              "add build and deploy pipeline": "**Deploy Pipeline**",
+              "setup s3 backend config": "**Backend S3 (5%)**"
+          }
+
+          # 3. Read the file
+          with open("CHECKLIST.md", "r") as f:
+              content = f.read()
+
+          # 4. Check and Tick
+          for trigger, item in triggers.items():
+              if trigger in commit_msg:
+                  # Regex to find "- [ ] **Item**" and replace with "- [x] **Item**"
+                  content = re.sub(r"- \[ \] " + re.escape(item), "- [x] " + item, content)
+                  print(f"✅ Ticked {item}")
+
+          # 5. Save the file
+          with open("CHECKLIST.md", "w") as f:
+              f.write(content)
+          '
+
+      - name: Commit and Push changes
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add CHECKLIST.md
+          git diff --staged --quiet || git commit -m "chore: auto-tick checklist"
+          git push
