@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   update-checklist:
-    if: ${{ !startsWith(github.event.head_commit.message, 'chore: auto-tick') }}
+    if: "!startsWith(github.event.head_commit.message, 'chore: auto-tick')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -55,7 +55,7 @@ jobs:
               "add terraform plan gate on pr": "GH Plan Gate on PR",
               "configure custom domain for github pages": "GH Pages Custom Domain",
               "use aws ssm instead of ssh": "AWS Ansible No Port 22",
-              "implement least privilege iam roles": "AWS IAM Least Privilege",
+              "implement least privilege iam roles": "AWS IAM Least Privilege"
           }
 
           path = "CHECKLIST.md"
