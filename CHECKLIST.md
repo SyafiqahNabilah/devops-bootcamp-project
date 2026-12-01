@@ -12,7 +12,7 @@
 
 ## Phase 1: Infrastructure Provisioning (30%)
 *(Follow Appendix A Order)*
-- [ ] **Backend S3 (5%)**: S3 bucket + backend config.
+- [x] **Backend S3 (5%)**: S3 bucket + backend config.
       *(Trigger: `feat(terraform): setup s3 backend config`)*
 - [ ] **VPC & Networking (10%)**: VPC, 2 Subnets, 2 Route Tables, IGW, NAT.
       *(Trigger: `feat(terraform): provision vpc and networking`)*
