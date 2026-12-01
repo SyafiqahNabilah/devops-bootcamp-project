@@ -18,7 +18,6 @@ module "vpc" {
     Name = "devops-vpc"
   }
 
-  # Overriding tags to match your rubric EXACTLY (Slide 4)
   igw_tags = {
     Name = "devops-igw"
   }
