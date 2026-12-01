@@ -28,7 +28,6 @@ resource "aws_s3_bucket" "terraform_state" {
   }
 }
 
-# Enable versioning (Best practice for state files)
 resource "aws_s3_bucket_versioning" "terraform_state_versioning" {
   bucket = aws_s3_bucket.terraform_state.id
 
