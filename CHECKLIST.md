@@ -1,9 +1,9 @@
 # DevOps Final Project Checklist
 
 ## Phase 0: Foundation & CI/CD (The Medium)
-- [/] **Repo Setup**: Public GitHub repo with `app/`, `terraform/`, `ansible/`, `README.md`.
+- [ ] **Repo Setup**: Public GitHub repo with `app/`, `terraform/`, `ansible/`, `README.md`.
       *(Trigger: `chore: initial project structure`)*
-- [/] **GitHub Pages**: Deploy README as landing page via GitHub Actions.
+- [ ] **GitHub Pages**: Deploy README as landing page via GitHub Actions.
       *(Trigger: `ci: setup github pages deployment`)*
 - [ ] **Terraform Pipeline**: Create `.github/workflows/terraform.yml` for `fmt`, `validate`, `plan`.
       *(Trigger: `ci(github): add terraform pipeline`)*
