@@ -29,7 +29,11 @@ jobs:
               "setup github pages deployment": "**GitHub Pages**",
               "add terraform pipeline": "**Terraform Pipeline**",
               "add build and deploy pipeline": "**Deploy Pipeline**",
-              "setup s3 backend config": "**Backend S3 (5%)**"
+              "setup s3 backend config": "**Backend S3 (5%)**",
+              "provision vpc and networking" : "**VPC and Networking (5%)**",
+              "configure security groups": "**Security Groups (5%)**",
+              "provision ec2 instances and eip": "**EC2 Servers (10%)**",
+              "setup controller and inventory": "**Ansible Controller (5%)**"
           }
 
           # 3. Read the file
