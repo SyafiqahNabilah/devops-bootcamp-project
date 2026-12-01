@@ -14,33 +14,44 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Update Checklist based on commit message
+      - name: Update Checklist via Python
         run: |
-          # Get the latest commit message
-          COMMIT_MSG=$(git log -1 --pretty=%B)
-          echo "Checking commit: $COMMIT_MSG"
+          python3 -c '
+          import re
 
-          # Tick Phase 0 tasks
-          if [[ "$COMMIT_MSG" == *"initial project structure"* ]]; then 
-            sed -i 's/- \[ \] \*\*Repo Setup\*\*/- [x] **Repo Setup**/' CHECKLIST.md; 
-          fi
-          if [[ "$COMMIT_MSG" == *"setup github pages deployment"* ]]; then 
-            sed -i 's/- \[ \] \*\*GitHub Pages\*\*/- [x] **GitHub Pages**/' CHECKLIST.md; 
-          fi
-          
-          # Tick Terraform tasks (Ready for your next steps)
-          if [[ "$COMMIT_MSG" == *"add terraform pipeline"* ]]; then 
-            sed -i 's/- \[ \] \*\*Terraform Pipeline\*\*/- [x] **Terraform Pipeline**/' CHECKLIST.md; 
-          fi
-          if [[ "$COMMIT_MSG" == *"setup s3 backend config"* ]]; then 
-            sed -i 's/- \[ \] \*\*Backend S3 (5%)\*\*/- [x] **Backend S3 (5%)**/' CHECKLIST.md; 
-          fi
+          # 1. Grab the latest commit message
+          commit_msg = """${{ github.event.head_commit.message }}"""
+          print(f"Checking commit: {commit_msg}")
+
+          # 2. Map Commit Messages to Checklist Items
+          triggers = {
+              "initial project structure": "**Repo Setup**",
+              "setup github pages deployment": "**GitHub Pages**",
+              "add terraform pipeline": "**Terraform Pipeline**",
+              "add build and deploy pipeline": "**Deploy Pipeline**",
+              "setup s3 backend config": "**Backend S3 (5%)**"
+          }
+
+          # 3. Read the file
+          with open("CHECKLIST.md", "r") as f:
+              content = f.read()
+
+          # 4. Check and Tick
+          for trigger, item in triggers.items():
+              if trigger in commit_msg:
+                  # Regex to find "- [ ] **Item**" and replace with "- [x] **Item**"
+                  content = re.sub(r"- \[ \] " + re.escape(item), "- [x] " + item, content)
+                  print(f"✅ Ticked {item}")
+
+          # 5. Save the file
+          with open("CHECKLIST.md", "w") as f:
+              f.write(content)
+          '
 
       - name: Commit and Push changes
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
           git add CHECKLIST.md
-          # Only commit if there are changes
           git diff --staged --quiet || git commit -m "chore: auto-tick checklist"
           git push
