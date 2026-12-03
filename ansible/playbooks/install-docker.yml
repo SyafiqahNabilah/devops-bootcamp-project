@@ -2,5 +2,14 @@
 - name: Install Docker on Web and Monitoring Servers
   hosts: all
   become: yes
-  roles:
-    - geerlingguy.docker
+  tasks:
+    - name: Install Docker
+      yum:
+        name: docker
+        state: present
+
+    - name: Start and enable Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
