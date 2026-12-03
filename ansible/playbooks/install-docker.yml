@@ -3,6 +3,10 @@
   hosts: all
   become: yes
   tasks:
+    - name: Remove broken Docker repo file left by previous role
+      file:
+        path: /etc/yum.repos.d/docker-ce.repo
+        state: absent
     - name: Install Docker
       yum:
         name: docker
