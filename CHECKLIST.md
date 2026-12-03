@@ -16,7 +16,7 @@
       *(Trigger: `feat(terraform): setup s3 backend config`)*
 - [x] **VPC & Networking (10%)**: VPC, 2 Subnets, 2 Route Tables, IGW, NAT.
       *(Trigger: `feat(terraform): provision vpc and networking`)*
-- [ ] **Security Groups (5%)**: Public SG (80, 9100, 22), Private SG (22).
+- [x] **Security Groups (5%)**: Public SG (80, 9100, 22), Private SG (22).
       *(Trigger: `feat(terraform): configure security groups`)*
 - [ ] **EC2 Servers (10%)**: Web + EIP, Ansible Controller, Monitoring Server.
       *(Trigger: `feat(terraform): provision ec2 instances and eip`)*
