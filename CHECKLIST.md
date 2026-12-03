@@ -22,7 +22,7 @@
       *(Trigger: `feat(terraform): provision ec2 instances and eip`)*
 
 ## Phase 2: Configuration Management (25%)
-- [ ] **Ansible Controller (5%)**: Setup inventory, run config from controller.
+- [x] **Ansible Controller (5%)**: Setup inventory, run config from controller.
       *(Trigger: `feat(ansible): setup controller and inventory`)*
 - [ ] **Docker Role (5%)**: Install Docker via `geerlingguy.docker`.
       *(Trigger: `feat(ansible): install docker using galaxy role`)*
