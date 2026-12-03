@@ -24,7 +24,7 @@
 ## Phase 2: Configuration Management (25%)
 - [x] **Ansible Controller (5%)**: Setup inventory, run config from controller.
       *(Trigger: `feat(ansible): setup controller and inventory`)*
-- [ ] **Docker Role (5%)**: Install Docker via `geerlingguy.docker`.
+- [x] **Docker Role (5%)**: Install Docker via `geerlingguy.docker`.
       *(Trigger: `feat(ansible): install docker using galaxy role`)*
 - [ ] **App Container (5%)**: Write multi-stage Dockerfile.
       *(Trigger: `feat(docker): add multi-stage dockerfile`)*
