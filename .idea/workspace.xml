@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="clean up playbook install docker">
-      <change afterPath="$PROJECT_DIR$/.github/workflows/deploy.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/terraform.tfstate" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/terraform/ec2.tf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/terraform/ecr.tf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/terraform/iam.tf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="ci(github): add build and deploy pipeline`">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/terraform/outputs.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/outputs.tf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/terraform/security.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/security.tf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,7 +18,8 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="pre-setup" />
+        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$/app" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -43,12 +35,22 @@
     &quot;assignee&quot;: &quot;SyafiqahNabilah&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/SyafiqahNabilah/devops-bootcamp-project.git&quot;,
-    &quot;accountId&quot;: &quot;64c4415d-93be-4ee9-b1e5-b7d89c23de1b&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/SyafiqahNabilah/devops-bootcamp-project.git",
+    "accountId": "64c4415d-93be-4ee9-b1e5-b7d89c23de1b"
+  },
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
+    },
+    "owner": "SyafiqahNabilah",
+    "repository": "devops-bootcamp-project"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2,
   &quot;fromUser&quot;: false
@@ -122,7 +124,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796290977406</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="feat(docker): add multi-stage dockerfile">
+      <option name="closed" value="true" />
+      <created>1796606086109</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796606086109</updated>
+    </task>
+    <task id="LOCAL-00006" summary="copy shipit project">
+      <option name="closed" value="true" />
+      <created>1796608124411</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796608124411</updated>
+    </task>
+    <task id="LOCAL-00007" summary="ci(github): add build and deploy pipeline`">
+      <option name="closed" value="true" />
+      <created>1796609385189</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796609385189</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -144,7 +170,10 @@
     <MESSAGE value="feat(terraform): configure security groups" />
     <MESSAGE value="feat(terraform): provision ec2 instances and eip" />
     <MESSAGE value="clean up playbook install docker" />
-    <option name="LAST_COMMIT_MESSAGE" value="clean up playbook install docker" />
+    <MESSAGE value="feat(docker): add multi-stage dockerfile" />
+    <MESSAGE value="copy shipit project" />
+    <MESSAGE value="ci(github): add build and deploy pipeline`" />
+    <option name="LAST_COMMIT_MESSAGE" value="ci(github): add build and deploy pipeline`" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
