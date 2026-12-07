@@ -26,7 +26,7 @@
       *(Trigger: `feat(ansible): setup controller and inventory`)*
 - [x] **Docker Role (5%)**: Install Docker via `geerlingguy.docker`.
       *(Trigger: `feat(ansible): install docker using galaxy role`)*
-- [ ] **App Container (5%)**: Write multi-stage Dockerfile.
+- [x] **App Container (5%)**: Write multi-stage Dockerfile.
       *(Trigger: `feat(docker): add multi-stage dockerfile`)*
 - [ ] **Push to ECR (5%)**: Build & push image to private ECR.
       *(Trigger: `feat(docker): push image to ecr`)*
