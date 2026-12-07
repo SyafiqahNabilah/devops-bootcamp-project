@@ -60,7 +60,7 @@
       *(Trigger: `feat(terraform): achieve full iac coverage`)*
 - [ ] **CI/CD Push to ECR (+3%)**: Pipeline pushes image automatically.
       *(Trigger: `ci: automate ecr push`)*
-- [ ] **CI/CD Deploy to Web (+4%)**: Pipeline deploys to web server automatically.
+- [x] **CI/CD Deploy to Web (+4%)**: Pipeline deploys to web server automatically.
       *(Trigger: `ci: automate deploy to web server`)*
 - [ ] **CI/CD Code Formatting (+2%)**: Run `terraform fmt` in pipeline.
       *(Trigger: `ci: add code formatting checks`)*
