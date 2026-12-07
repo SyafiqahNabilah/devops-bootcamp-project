@@ -2,19 +2,5 @@
 - name: Install Docker on Web and Monitoring Servers
   hosts: all
   become: yes
-  tasks:
-    - name: Remove broken Docker repo file left by previous role
-      file:
-        path: /etc/yum.repos.d/docker-ce.repo
-        state: absent
-    - name: Install Docker
-      apt:
-        name: docker.io
-        state: present
-        update_cache: yes
-
-    - name: Start and enable Docker service
-      service:
-        name: docker
-        state: started
-        enabled: yes
+  roles:
+    - geerlingguy.docker
