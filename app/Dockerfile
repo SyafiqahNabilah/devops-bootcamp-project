@@ -2,28 +2,20 @@
 FROM node:18-alpine AS builder
 WORKDIR /app
 
-# Copy package.json and install dependencies (if any)
+# Copy package.json and install dependencies
 COPY package*.json ./
-RUN npm install || true
+RUN npm install
 
 # Copy the rest of the application code
 COPY . .
 
-# If it's a React/Vue app, it will build to a /dist or /build folder.
-# If not, it just uses the raw HTML files. We try to build, but won't fail if there's no build script.
-RUN npm run build || true
+# Run the build command! (This creates the /dist folder)
+RUN npm run build
 
 # --- Stage 2: Production Stage (Nginx) ---
 FROM nginx:alpine
 
-# Nginx default serves from /usr/share/nginx/html
-# We copy the built app from the builder stage
-COPY --from=builder /app /usr/share/nginx/html
+# Copy the BUILT files from the dist folder to Nginx
+COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Clean up node_modules so the final image is small
-RUN rm -rf /usr/share/nginx/html/node_modules
-
-# Expose port 80
 EXPOSE 80
-
-# Nginx runs automatically, no CMD needed!
