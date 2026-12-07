@@ -50,9 +50,11 @@ The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) and co
     *   *Note*: Encountered a CentOS repo issue with the `geerlingguy.docker` role. Solved by using direct `yum` tasks and removing the broken `docker-ce.repo` file.
 
 ---
-
 ## 🛠️ Verification & Testing
-
+aws ec2-instance-connect ssh \
+--instance-id i-0e2379a0a5556bc7d \
+--connection-type eice \
+--os-user ec2-user`
 ### Verify Infrastructure
 ```bash
 cd terraform

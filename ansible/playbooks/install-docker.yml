@@ -8,9 +8,10 @@
         path: /etc/yum.repos.d/docker-ce.repo
         state: absent
     - name: Install Docker
-      yum:
-        name: docker
+      apt:
+        name: docker.io
         state: present
+        update_cache: yes
 
     - name: Start and enable Docker service
       service:
