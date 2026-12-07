@@ -7,11 +7,15 @@
     aws_region: "ap-southeast-1"
 
   tasks:
-    - name: Ensure AWS CLI is installed
-      apt:
-        name: awscli
-        state: present
-        update_cache: yes
+    - name: Install AWS CLI v2
+      shell: |
+        curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+        apt-get install -y unzip
+        unzip -o awscliv2.zip
+        sudo ./aws/install --update
+        rm -rf aws awscliv2.zip
+      args:
+        creates: /usr/local/bin/aws
 
     - name: Authenticate Docker to ECR
       shell: |
