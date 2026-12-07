@@ -2,5 +2,17 @@
 - name: Install Docker on Web and Monitoring Servers
   hosts: all
   become: yes
+  tasks:
+    # Pre-task: Install pigz with retries to handle the 503 error
+    - name: Install pigz (dependency) with retries
+      apt:
+        name: pigz
+        state: present
+        update_cache: yes
+      register: pigz_install
+      retries: 5
+      delay: 10
+      until: pigz_install is success
+
   roles:
     - geerlingguy.docker
