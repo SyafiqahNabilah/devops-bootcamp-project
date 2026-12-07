@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="update the install-docker.yml">
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="fix(docker): use nginx to serve static app">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/playbooks/deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/playbooks/deploy.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/playbooks/install-docker.yml" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/playbooks/install-docker.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/playbooks/requirements.yml" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/requirements.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +21,7 @@
         <entry key="$PROJECT_DIR$/app" value="main" />
       </map>
     </option>
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/app" />
     <option name="ROOT_SYNC" value="DONT_SYNC" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -71,7 +68,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "config-mangement",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/promobile/devOps/devops-bootcamp-project/assets",
     "nodejs_package_manager_path": "npm",
@@ -167,7 +164,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796630987233</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="ci: automate deploy to web server">
+      <option name="closed" value="true" />
+      <created>1796632510839</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796632510839</updated>
+    </task>
+    <task id="LOCAL-00011" summary="instal from official web">
+      <option name="closed" value="true" />
+      <created>1796632986114</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796632986114</updated>
+    </task>
+    <task id="LOCAL-00012" summary="fix(docker): use nginx to serve static app">
+      <option name="closed" value="true" />
+      <created>1796633848105</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796633848105</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -193,7 +214,10 @@
     <MESSAGE value="copy shipit project" />
     <MESSAGE value="ci(github): add build and deploy pipeline`" />
     <MESSAGE value="update the install-docker.yml" />
-    <option name="LAST_COMMIT_MESSAGE" value="update the install-docker.yml" />
+    <MESSAGE value="ci: automate deploy to web server" />
+    <MESSAGE value="instal from official web" />
+    <MESSAGE value="fix(docker): use nginx to serve static app" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(docker): use nginx to serve static app" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
