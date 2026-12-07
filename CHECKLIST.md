@@ -28,7 +28,7 @@
       *(Trigger: `feat(ansible): install docker using galaxy role`)*
 - [x] **App Container (5%)**: Write multi-stage Dockerfile.
       *(Trigger: `feat(docker): add multi-stage dockerfile`)*
-- [ ] **Push to ECR (5%)**: Build & push image to private ECR.
+- [x] **Push to ECR (5%)**: Build & push image to private ECR.
       *(Trigger: `feat(docker): push image to ecr`)*
 - [ ] **Idempotency (5%)**: Ensure playbooks can be run multiple times safely.
       *(Trigger: `refactor(ansible): ensure playbook idempotency`)*
