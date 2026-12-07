@@ -38,7 +38,7 @@
       *(Trigger: `feat(monitoring): deploy prometheus with bind mount`)*
 - [ ] **Grafana Dashboard (8%)**: Deploy via Compose (named volume), connect to Prometheus.
       *(Trigger: `feat(monitoring): deploy grafana with named volume`)*
-- [ ] **Web Server Metrics (4%)**: Ensure CPU, Mem, Disk are graphed.
+- [x] **Web Server Metrics (4%)**: Ensure CPU, Mem, Disk are graphed.
       *(Trigger: `feat(monitoring): add grafana dashboard for metrics`)*
 - [ ] **Domain Routing (5%)**: Cloudflare DNS to Elastic IP (`web.infratify.com`).
       *(Trigger: `feat(cloudflare): setup dns for web server`)*
