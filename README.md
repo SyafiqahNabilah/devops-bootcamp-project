@@ -52,9 +52,11 @@ The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) and co
 ---
 ## 🛠️ Verification & Testing
 aws ec2-instance-connect ssh \
---instance-id i-0e2379a0a5556bc7d \
+--instance-id <instance-id> \
 --connection-type eice \
 --os-user ec2-user`
+
+
 ### Verify Infrastructure
 ```bash
 cd terraform
