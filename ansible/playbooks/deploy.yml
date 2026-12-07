@@ -8,9 +8,10 @@
 
   tasks:
     - name: Ensure AWS CLI is installed
-      yum:
+      apt:
         name: awscli
         state: present
+        update_cache: yes
 
     - name: Authenticate Docker to ECR
       shell: |
