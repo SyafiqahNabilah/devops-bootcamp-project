@@ -1,0 +1,36 @@
+---
+- name: Deploy Node Exporter to Web Server
+  hosts: web
+  become: yes
+  tasks:
+    - name: Run Node Exporter container
+      shell: |
+        docker stop node-exporter || true
+        docker rm node-exporter || true
+        docker run -d --name node-exporter --restart always -p 9100:9100 prom/node-exporter:latest
+
+- name: Deploy Prometheus and Grafana to Monitoring Server
+  hosts: monitoring
+  become: yes
+  tasks:
+    - name: Create monitoring directory
+      file:
+        path: /home/ubuntu/monitoring
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+
+    - name: Copy docker-compose and prometheus config
+      copy:
+        src: "../../monitoring/{{ item }}"
+        dest: "/home/ubuntu/monitoring/{{ item }}"
+        owner: ubuntu
+        group: ubuntu
+      loop:
+        - docker-compose.yml
+        - prometheus.yml
+
+    - name: Start Monitoring Stack with Docker Compose
+      shell: |
+        cd /home/ubuntu/monitoring
+        docker compose up -d
