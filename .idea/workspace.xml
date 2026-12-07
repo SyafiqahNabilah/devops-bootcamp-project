@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="feat(terraform): provision ec2 instances and eip">
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="clean up playbook install docker">
+      <change afterPath="$PROJECT_DIR$/.github/workflows/deploy.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/terraform.tfstate" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/terraform/ec2.tf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/terraform/ecr.tf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/terraform/iam.tf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/terraform/outputs.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/outputs.tf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/terraform/security.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/security.tf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +31,7 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;history&quot;: [
@@ -104,7 +114,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796280329155</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="clean up playbook install docker">
+      <option name="closed" value="true" />
+      <created>1796290977406</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796290977406</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -125,7 +143,8 @@
     <MESSAGE value="udpate checklist and readme" />
     <MESSAGE value="feat(terraform): configure security groups" />
     <MESSAGE value="feat(terraform): provision ec2 instances and eip" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(terraform): provision ec2 instances and eip" />
+    <MESSAGE value="clean up playbook install docker" />
+    <option name="LAST_COMMIT_MESSAGE" value="clean up playbook install docker" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

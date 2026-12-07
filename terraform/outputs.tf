@@ -9,3 +9,7 @@ output "public_subnet_id" {
 output "private_subnet_id" {
   value = module.vpc.private_subnets[0]
 }
+
+output "ecr_repository_url" {
+  value = aws_ecr_repository.app_repo.repository_url
+}
