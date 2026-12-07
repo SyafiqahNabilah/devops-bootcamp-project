@@ -7,7 +7,7 @@
       *(Trigger: `ci: setup github pages deployment`)*
 - [ ] **Terraform Pipeline**: Create `.github/workflows/terraform.yml` for `fmt`, `validate`, `plan`.
       *(Trigger: `ci(github): add terraform pipeline`)*
-- [ ] **Deploy Pipeline**: Create `.github/workflows/deploy.yml` to build Docker, push ECR, run Ansible.
+- [x] **Deploy Pipeline**: Create `.github/workflows/deploy.yml` to build Docker, push ECR, run Ansible.
       *(Trigger: `ci(github): add build and deploy pipeline`)*
 
 ## Phase 1: Infrastructure Provisioning (30%)
