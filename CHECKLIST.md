@@ -30,7 +30,7 @@
       *(Trigger: `feat(docker): add multi-stage dockerfile`)*
 - [x] **Push to ECR (5%)**: Build & push image to private ECR.
       *(Trigger: `feat(docker): push image to ecr`)*
-- [ ] **Idempotency (5%)**: Ensure playbooks can be run multiple times safely.
+- [x] **Idempotency (5%)**: Ensure playbooks can be run multiple times safely.
       *(Trigger: `refactor(ansible): ensure playbook idempotency`)*
 
 ## Phase 3: Monitoring & Domain (35%)
