@@ -1,0 +1,32 @@
+---
+- name: Deploy App Container to Web Server
+  hosts: web
+  become: yes
+  vars:
+    ecr_repo_url: "824090261131.dkr.ecr.ap-southeast-1.amazonaws.com/devops-bootcamp/final-project-syafiqah"
+    aws_region: "ap-southeast-1"
+
+  tasks:
+    - name: Ensure AWS CLI is installed
+      yum:
+        name: awscli
+        state: present
+
+    - name: Authenticate Docker to ECR
+      shell: |
+        aws ecr get-login-password --region {{ aws_region }} | docker login --username AWS --password-stdin {{ ecr_repo_url }}
+      register: ecr_login
+
+    - name: Pull the latest image from ECR
+      shell: |
+        docker pull {{ ecr_repo_url }}:latest
+      register: docker_pull
+
+    - name: Stop and remove existing container (if running)
+      shell: |
+        docker stop ship-app || true
+        docker rm ship-app || true
+
+    - name: Run the new container on port 80
+      shell: |
+        docker run -d --name ship-app --restart always -p 80:80 {{ ecr_repo_url }}:latest
