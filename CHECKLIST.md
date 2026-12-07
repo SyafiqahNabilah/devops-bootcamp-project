@@ -34,7 +34,7 @@
       *(Trigger: `refactor(ansible): ensure playbook idempotency`)*
 
 ## Phase 3: Monitoring & Domain (35%)
-- [ ] **Prometheus (8%)**: Deploy via Docker Compose, bind mount config, scrape port 9100.
+- [x] **Prometheus (8%)**: Deploy via Docker Compose, bind mount config, scrape port 9100.
       *(Trigger: `feat(monitoring): deploy prometheus with bind mount`)*
 - [ ] **Grafana Dashboard (8%)**: Deploy via Compose (named volume), connect to Prometheus.
       *(Trigger: `feat(monitoring): deploy grafana with named volume`)*
