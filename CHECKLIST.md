@@ -44,7 +44,7 @@
       *(Trigger: `feat(cloudflare): setup dns for web server`)*
 - [x] **Cloudflare Tunnel (7%)**: Tunnel for `monitoring.infratify.com` (Flexible SSL).
       *(Trigger: `feat(cloudflare): setup tunnel for monitoring server`)*
-- [ ] **Secure Access (3%)**: Monitoring server has NO public inbound ports.
+- [x] **Secure Access (3%)**: Monitoring server has NO public inbound ports.
       *(Trigger: `feat(security): lock down monitoring server ports`)*
 
 ## Phase 4: Documentation (10% - Mandatory to Pass)
