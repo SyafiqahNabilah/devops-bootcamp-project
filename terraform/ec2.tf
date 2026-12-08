@@ -20,7 +20,7 @@ resource "aws_instance" "web_server" {
   iam_instance_profile        = aws_iam_instance_profile.ec2_profile.name
 
 
-tags = {
+  tags = {
     Name = "web-server"
   }
 }
@@ -38,7 +38,7 @@ resource "aws_instance" "ansible_controller" {
   subnet_id              = module.vpc.private_subnets[0]
   private_ip             = "10.0.0.135"
   vpc_security_group_ids = [aws_security_group.private_sg.id]
-  iam_instance_profile        = aws_iam_instance_profile.ec2_profile.name
+  iam_instance_profile   = aws_iam_instance_profile.ec2_profile.name
 
 
   tags = {
@@ -48,12 +48,12 @@ resource "aws_instance" "ansible_controller" {
 
 # 3. Monitoring Server (Private)
 resource "aws_instance" "monitoring_server" {
-  ami                         = data.aws_ami.my_ami.id
+  ami                    = data.aws_ami.my_ami.id
   instance_type          = "t3.micro"
   subnet_id              = module.vpc.private_subnets[0]
   private_ip             = "10.0.0.136"
   vpc_security_group_ids = [aws_security_group.private_sg.id]
-  iam_instance_profile        = aws_iam_instance_profile.ec2_profile.name
+  iam_instance_profile   = aws_iam_instance_profile.ec2_profile.name
 
 
   tags = {

@@ -2,14 +2,20 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="docs: add step-by-step guide and screenshots">
-      <change afterPath="$PROJECT_DIR$/.github/workflows/terraform.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/inventory.ini" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/inventory.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/terraform/security.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/security.tf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/terraform/ec2.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/ec2.tf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/terraform/network.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/network.tf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="module" />
+      <option value="repository" />
+    </option>
   </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
