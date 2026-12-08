@@ -1,33 +1,32 @@
-You have earned a good rest! You made massive progress today, getting the app live and the monitoring stack running.
-
-Here is the complete, updated `README.md` with the exact step-by-step guide to rebuild this entire project from scratch. This is **crucial** because when you run `terraform destroy` tonight, all your servers (and their manual SSH keys) will be wiped.
-
-Copy and paste this into your `README.md` file in IntelliJ, then push it to GitHub.
-
-### 📝 Updated `README.md`
-
-```markdown
 # DevOps Final Project - Infratify
 
 ## 📖 Project Overview
-This repository contains the complete Infrastructure as Code (IaC), configuration management, and CI/CD pipelines for the DevOps Bootcamp Final Project. 
+This repository contains the complete Infrastructure as Code (IaC), configuration management, and CI/CD pipelines for the DevOps Bootcamp Final Project.
 
 The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) using **Ubuntu 24.04** instances.
 
-## 🏗️ Architecture
-* **VPC**: `devops-vpc` (10.0.0.0/24) with public and private subnets.
-* **Compute**: 3 EC2 Instances (Web Server, Ansible Controller, Monitoring Server).
-* **Security**: EC2 Instance Connect Endpoint (EICE) for secure, keyless SSH access (no open Port 22 to the internet).
-* **Registry**: Amazon ECR for storing Docker images.
-* **CI/CD**: GitHub Actions for automated Terraform deployment and Docker image building.
-* **Monitoring**: Prometheus and Grafana running via Docker Compose.
+---
 
-## 📂 Repository Structure
-* `.github/workflows/`: CI/CD pipelines (Terraform, Pages, Auto-Tick, ECR Build).
-* `terraform/`: Infrastructure as Code (VPC, EC2, IAM, ECR).
-* `ansible/`: Configuration management playbooks.
-* `monitoring/`: Docker Compose and Prometheus configuration.
-* `app/`: Application source code and Multi-stage Dockerfile.
+## 🔗 Mandatory URLs & Credentials
+
+*   **Application URL**: [https://web.hey-syafiqah.my](https://web.hey-syafiqah.my)
+*   **Monitoring URL**: [https://monitoring.hey-syafiqah.my](https://monitoring.hey-syafiqah.my)
+*   **Repository URL**: [https://github.com/SyafiqahNabilah/devops-bootcamp-project](https://github.com/SyafiqahNabilah/devops-bootcamp-project)
+*   **GitHub Pages URL**: [https://SyafiqahNabilah.github.io/devops-bootcamp-project/](https://SyafiqahNabilah.github.io/devops-bootcamp-project/)
+
+**Grafana Login:**
+*   **Username:** `admin`
+*   **Password:** `admin` *(Change this if you updated it during setup)*
+
+---
+
+## 🏗️ Architecture & Tech Stack
+*   **VPC**: `devops-vpc` (10.0.0.0/24) with public and private subnets.
+*   **Compute**: 3 EC2 Instances (Web Server, Ansible Controller, Monitoring Server).
+*   **Security**: EC2 Instance Connect Endpoint (EICE) for secure, keyless SSH access (no open Port 22 to the internet).
+*   **Registry**: Amazon ECR for storing private Docker images.
+*   **CI/CD**: GitHub Actions for automated Terraform deployment, Docker image building, and SSM-based Ansible deployment.
+*   **Monitoring**: Prometheus and Grafana running via Docker Compose, exposed via Cloudflare Tunnel.
 
 ---
 
@@ -90,11 +89,18 @@ aws ec2-instance-connect ssh --instance-id <monitoring-server-instance-id> --con
 Then open your browser to `http://localhost:3000` (admin/admin). The Prometheus data source is configured to `http://prometheus:9090`.
 
 ---
+📸 Screenshots (Proof of Work)
+(To the evaluator: Please see the attached screenshots for proof of the implemented criteria).
 
-## 🔗 Required URLs
-*   **Application URL**: `https://web.hey-syafiqah.my`
-*   **Monitoring URL**: `https://monitoring.hey-syafiqah.my`
-*   **Repository URL**: `https://github.com/YOUR_USERNAME/devops-bootcamp-project`
-*   **GitHub Pages URL**: `https://YOUR_USERNAME.github.io/devops-bootcamp-project/`
-
----
+1. CI/CD Pipeline Success
+Push Image to ECR
+![img.png](img.png)
+Ansible deploy
+![img_1.png](img_1.png)
+2. Application Live on Cloudflare Domain
+screenshot of web.hey-syafiqah.my
+![img_2.png](img_2.png)
+3. Grafana Dashboard Metrics
+![img_3.png](img_3.png)
+4. Cloudflare Tunnel Active
+![img_4.png](img_4.png)

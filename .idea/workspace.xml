@@ -1,46 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="to test Ansible">
-      <change beforePath="$PROJECT_DIR$/ansible/app/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/CREDITS.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/Dockerfile" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/package.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/public/fighter.glb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/public/hauler.glb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/public/interceptor.glb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/public/scout.glb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-color.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-json.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-model.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/valid.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/preflight.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/preflight.test.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/report.sh" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/ship.config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/build-meta.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/callsign.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/callsign.test.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/config.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/dom.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/dom.test.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/emblems.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/emblems.test.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/fallback.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/fallback.test.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/main.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/overlay.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/ready.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/ready.test.mjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/scene.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/ship-schema.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/stats.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/style.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/src/telemetry.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ansible/app/vite.config.js" beforeDir="false" />
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="rename">
+      <change afterPath="$PROJECT_DIR$/img.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img_1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img_2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img_3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img_4.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +250,39 @@
       <option name="project" value="LOCAL" />
       <updated>1796716878721</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="unnecessary app folder">
+      <option name="closed" value="true" />
+      <created>1796717251397</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1796717251397</updated>
+    </task>
+    <task id="LOCAL-00021" summary="fix issue aws root try to access">
+      <option name="closed" value="true" />
+      <created>1796717922244</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1796717922244</updated>
+    </task>
+    <task id="LOCAL-00022" summary="fix issue aws root try to access">
+      <option name="closed" value="true" />
+      <created>1796718193810</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1796718193810</updated>
+    </task>
+    <task id="LOCAL-00023" summary="rename">
+      <option name="closed" value="true" />
+      <created>1796718573508</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1796718573508</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -320,7 +320,10 @@
     <MESSAGE value="ci: automate ecr push" />
     <MESSAGE value="test Automate ECR push image and Ansible" />
     <MESSAGE value="to test Ansible" />
-    <option name="LAST_COMMIT_MESSAGE" value="to test Ansible" />
+    <MESSAGE value="unnecessary app folder" />
+    <MESSAGE value="fix issue aws root try to access" />
+    <MESSAGE value="rename" />
+    <option name="LAST_COMMIT_MESSAGE" value="rename" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
