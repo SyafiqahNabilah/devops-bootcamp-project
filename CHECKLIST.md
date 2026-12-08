@@ -58,7 +58,7 @@
 ## 🌟 Phase 5: Bonus Points (+22%)
 - [ ] **IaC Full Coverage (+3%)**: Terraform manages EVERYTHING.
       *(Trigger: `feat(terraform): achieve full iac coverage`)*
-- [ ] **CI/CD Push to ECR (+3%)**: Pipeline pushes image automatically.
+- [x] **CI/CD Push to ECR (+3%)**: Pipeline pushes image automatically.
       *(Trigger: `ci: automate ecr push`)*
 - [x] **CI/CD Deploy to Web (+4%)**: Pipeline deploys to web server automatically.
       *(Trigger: `ci: automate deploy to web server`)*
