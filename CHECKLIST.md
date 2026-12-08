@@ -42,7 +42,7 @@
       *(Trigger: `feat(monitoring): add grafana dashboard for metrics`)*
 - [ ] **Domain Routing (5%)**: Cloudflare DNS to Elastic IP (`web.infratify.com`).
       *(Trigger: `feat(cloudflare): setup dns for web server`)*
-- [ ] **Cloudflare Tunnel (7%)**: Tunnel for `monitoring.infratify.com` (Flexible SSL).
+- [x] **Cloudflare Tunnel (7%)**: Tunnel for `monitoring.infratify.com` (Flexible SSL).
       *(Trigger: `feat(cloudflare): setup tunnel for monitoring server`)*
 - [ ] **Secure Access (3%)**: Monitoring server has NO public inbound ports.
       *(Trigger: `feat(security): lock down monitoring server ports`)*
