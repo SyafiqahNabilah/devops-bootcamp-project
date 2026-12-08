@@ -50,7 +50,7 @@
 ## Phase 4: Documentation (10% - Mandatory to Pass)
 - [x] **3 Required URLs**: App URL, Monitoring URL, Repo URL clearly documented.
       *(Trigger: `docs: add required urls to readme`)*
-- [ ] **Structured Explanation**: Step-by-step guide & screenshots for criteria 3.
+- [x] **Structured Explanation**: Step-by-step guide & screenshots for criteria 3.
       *(Trigger: `docs: add step-by-step guide and screenshots`)*
 - [ ] **Grafana Login Creds**: Provide login for the evaluator.
       *(Trigger: `docs: add grafana login credentials`)*
