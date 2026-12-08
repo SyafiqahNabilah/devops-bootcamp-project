@@ -29,7 +29,12 @@
       loop:
         - docker-compose.yml
         - prometheus.yml
-
+    - name: Generate .env file for Cloudflare Tunnel
+      template:
+        src: "../templates/env.j2"
+        dest: "/home/ubuntu/monitoring/.env"
+        owner: ubuntu
+        group: ubuntu
     - name: Start Monitoring Stack with Docker Compose
       shell: |
         cd /home/ubuntu/monitoring
