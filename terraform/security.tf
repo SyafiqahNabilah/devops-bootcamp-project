@@ -21,7 +21,7 @@ resource "aws_security_group" "public_sg" {
     cidr_blocks = ["10.0.0.136/32"]
   }
 
-  # Port 22 from EICE (for your laptop)
+  # Port 22 from EICE
   # ingress {
   #   from_port       = 22
   #   to_port         = 22
@@ -55,7 +55,7 @@ resource "aws_security_group" "private_sg" {
   description = "Allow SSH from VPC only"
   vpc_id      = module.vpc.vpc_id
 
-  # Port 22 from EICE (for your laptop)
+  # Port 22 from EICE
   # ingress {
   #   from_port       = 22
   #   to_port         = 22
