@@ -40,7 +40,7 @@
       *(Trigger: `feat(monitoring): deploy grafana with named volume`)*
 - [x] **Web Server Metrics (4%)**: Ensure CPU, Mem, Disk are graphed.
       *(Trigger: `feat(monitoring): add grafana dashboard for metrics`)*
-- [ ] **Domain Routing (5%)**: Cloudflare DNS to Elastic IP (`web.infratify.com`).
+- [x] **Domain Routing (5%)**: Cloudflare DNS to Elastic IP (`web.infratify.com`).
       *(Trigger: `feat(cloudflare): setup dns for web server`)*
 - [x] **Cloudflare Tunnel (7%)**: Tunnel for `monitoring.infratify.com` (Flexible SSL).
       *(Trigger: `feat(cloudflare): setup tunnel for monitoring server`)*
@@ -48,7 +48,7 @@
       *(Trigger: `feat(security): lock down monitoring server ports`)*
 
 ## Phase 4: Documentation (10% - Mandatory to Pass)
-- [ ] **3 Required URLs**: App URL, Monitoring URL, Repo URL clearly documented.
+- [x] **3 Required URLs**: App URL, Monitoring URL, Repo URL clearly documented.
       *(Trigger: `docs: add required urls to readme`)*
 - [ ] **Structured Explanation**: Step-by-step guide & screenshots for criteria 3.
       *(Trigger: `docs: add step-by-step guide and screenshots`)*
