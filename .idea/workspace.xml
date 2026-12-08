@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="feat(monitoring): deploy prometheus with bind mount`">
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="ci: automate ecr push">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/ansible-deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/ansible-deploy.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/terraform/ec2.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/ec2.tf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/terraform/outputs.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/outputs.tf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,22 +35,22 @@
     &quot;assignee&quot;: &quot;SyafiqahNabilah&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/SyafiqahNabilah/devops-bootcamp-project.git",
-    "accountId": "64c4415d-93be-4ee9-b1e5-b7d89c23de1b"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/SyafiqahNabilah/devops-bootcamp-project.git&quot;,
+    &quot;accountId&quot;: &quot;64c4415d-93be-4ee9-b1e5-b7d89c23de1b&quot;
   },
-  "recentNewPullRequestHead": {
-    "server": {
-      "useHttp": false,
-      "host": "github.com",
-      "port": null,
-      "suffix": null
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
     },
-    "owner": "SyafiqahNabilah",
-    "repository": "devops-bootcamp-project"
+    &quot;owner&quot;: &quot;SyafiqahNabilah&quot;,
+    &quot;repository&quot;: &quot;devops-bootcamp-project&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2,
   &quot;fromUser&quot;: false
@@ -207,7 +205,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796635861616</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="docs: add required urls to readme">
+      <option name="closed" value="true" />
+      <created>1796712412575</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796712412575</updated>
+    </task>
+    <task id="LOCAL-00016" summary="ci: automate ecr push">
+      <option name="closed" value="true" />
+      <created>1796714605893</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796714605893</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -238,7 +252,9 @@
     <MESSAGE value="fix(docker): use nginx to serve static app" />
     <MESSAGE value="fix(docker): add npm run build" />
     <MESSAGE value="feat(monitoring): deploy prometheus with bind mount`" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(monitoring): deploy prometheus with bind mount`" />
+    <MESSAGE value="docs: add required urls to readme" />
+    <MESSAGE value="ci: automate ecr push" />
+    <option name="LAST_COMMIT_MESSAGE" value="ci: automate ecr push" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
