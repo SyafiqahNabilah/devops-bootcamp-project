@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="rename">
-      <change afterPath="$PROJECT_DIR$/img.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/img_1.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/img_2.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/img_3.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/img_4.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="docs: add step-by-step guide and screenshots">
+      <change afterPath="$PROJECT_DIR$/.github/workflows/terraform.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/inventory.ini" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/inventory.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/terraform/security.tf" beforeDir="false" afterPath="$PROJECT_DIR$/terraform/security.tf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +278,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796718573508</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="docs: add step-by-step guide and screenshots">
+      <option name="closed" value="true" />
+      <created>1796720174288</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1796720174288</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -323,7 +327,8 @@
     <MESSAGE value="unnecessary app folder" />
     <MESSAGE value="fix issue aws root try to access" />
     <MESSAGE value="rename" />
-    <option name="LAST_COMMIT_MESSAGE" value="rename" />
+    <MESSAGE value="docs: add step-by-step guide and screenshots" />
+    <option name="LAST_COMMIT_MESSAGE" value="docs: add step-by-step guide and screenshots" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
