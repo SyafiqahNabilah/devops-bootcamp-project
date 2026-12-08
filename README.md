@@ -92,11 +92,10 @@ Then open your browser to `http://localhost:3000` (admin/admin). The Prometheus 
 ---
 
 ## 🔗 Required URLs
-*   **Application URL**: `http://web.infratify.com` (Pending Cloudflare setup)
-*   **Monitoring URL**: `https://monitoring.infratify.com` (Pending Cloudflare setup)
+*   **Application URL**: `https://web.hey-syafiqah.my`
+*   **Monitoring URL**: `https://monitoring.hey-syafiqah.my`
 *   **Repository URL**: `https://github.com/YOUR_USERNAME/devops-bootcamp-project`
 *   **GitHub Pages URL**: `https://YOUR_USERNAME.github.io/devops-bootcamp-project/`
-```
 
 ---
 
