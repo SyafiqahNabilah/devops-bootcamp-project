@@ -1,49 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="test Automate ECR push image and Ansible">
-      <change afterPath="$PROJECT_DIR$/ansible/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ansible/app/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/CREDITS.md" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/CREDITS.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/public/fighter.glb" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/public/fighter.glb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/public/hauler.glb" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/public/hauler.glb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/public/interceptor.glb" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/public/interceptor.glb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/public/scout.glb" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/public/scout.glb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/__fixtures__/bad-color.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-color.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/__fixtures__/bad-json.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-json.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/__fixtures__/bad-model.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-model.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/__fixtures__/valid.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/valid.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/preflight.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/preflight.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/preflight.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/preflight.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/report.sh" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/scripts/report.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ship.config.json" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/ship.config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/build-meta.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/build-meta.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/callsign.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/callsign.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/callsign.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/callsign.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/config.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/dom.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/dom.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/dom.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/dom.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/emblems.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/emblems.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/emblems.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/emblems.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/fallback.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/fallback.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/fallback.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/fallback.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/overlay.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/overlay.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/ready.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/ready.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/ready.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/ready.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/scene.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/scene.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/ship-schema.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/ship-schema.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/ship-schema.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/ship-schema.test.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/stats.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/stats.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/telemetry.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/src/telemetry.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/ansible/app/vite.config.js" afterDir="false" />
+    <list default="true" id="432c8daf-3f1f-4bdd-90db-d9cd515eb4a4" name="Changes" comment="to test Ansible">
+      <change beforePath="$PROJECT_DIR$/ansible/app/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/CREDITS.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/public/fighter.glb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/public/hauler.glb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/public/interceptor.glb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/public/scout.glb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-color.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-json.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/bad-model.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/__fixtures__/valid.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/preflight.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/preflight.test.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/scripts/report.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/ship.config.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/build-meta.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/callsign.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/callsign.test.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/dom.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/dom.test.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/emblems.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/emblems.test.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/fallback.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/fallback.test.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/main.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/overlay.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/ready.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/ready.test.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/scene.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/ship-schema.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/stats.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/src/telemetry.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ansible/app/vite.config.js" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -277,7 +274,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796715849114</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="to test Ansible">
+      <option name="closed" value="true" />
+      <created>1796716878721</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1796716878721</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -314,7 +319,8 @@
     <MESSAGE value="docs: add required urls to readme" />
     <MESSAGE value="ci: automate ecr push" />
     <MESSAGE value="test Automate ECR push image and Ansible" />
-    <option name="LAST_COMMIT_MESSAGE" value="test Automate ECR push image and Ansible" />
+    <MESSAGE value="to test Ansible" />
+    <option name="LAST_COMMIT_MESSAGE" value="to test Ansible" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
