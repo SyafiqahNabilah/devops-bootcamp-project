@@ -33,7 +33,7 @@ resource "aws_eip" "web_eip" {
 
 # 2. Ansible Controller (Private)
 resource "aws_instance" "ansible_controller" {
-  ami                         = data.aws_ami.my_ami.id
+  ami                    = data.aws_ami.my_ami.id
   instance_type          = "t3.micro"
   subnet_id              = module.vpc.private_subnets[0]
   private_ip             = "10.0.0.135"
