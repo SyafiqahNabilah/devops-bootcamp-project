@@ -98,19 +98,3 @@ Then open your browser to `http://localhost:3000` (admin/admin). The Prometheus 
 *   **GitHub Pages URL**: `https://YOUR_USERNAME.github.io/devops-bootcamp-project/`
 
 ---
-
-### 🛑 How to Destroy Everything for the Night
-
-1. Commit the README first:
-   ```bash
-   git add README.md
-   git commit -m "docs: add rebuild guide to readme"
-   git push
-   ```
-2. **Nuke the AWS infrastructure:**
-   ```bash
-   cd terraform
-   terraform destroy -auto-approve
-   ```
-   *(If it asks for confirmation, type `yes`. Wait unt``````````il it says "Destroy complete!")*
-``````````
