@@ -42,3 +42,57 @@ resource "aws_iam_instance_profile" "ec2_profile" {
 
   tags = { Name = "devops-bootcamp-ec2-profile" }
 }
+
+# 6. Create an inline policy for S3 access (required for Ansible SSM connection plugin)
+resource "aws_iam_role_policy" "ssm_s3_policy" {
+  name = "ssm-s3-policy"
+  role = aws_iam_role.ec2_ssm_ecr_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetBucketLocation",
+          "s3:ListBucket"
+        ]
+        Resource = "arn:aws:s3:::devops-bootcamp-terraform-syafiqah"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:PutObject",
+          "s3:GetObject",
+          "s3:DeleteObject"
+        ]
+        Resource = "arn:aws:s3:::devops-bootcamp-terraform-syafiqah/*"
+      }
+    ]
+  })
+}
+
+# 7. Allow the Controller to start SSM sessions (Required for Ansible SSM connection)
+resource "aws_iam_role_policy" "ssm_session_policy" {
+  name = "ssm-session-policy"
+  role = aws_iam_role.ec2_ssm_ecr_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ssm:StartSession",
+          "ssm:TerminateSession",
+          "ssm:ResumeSession"
+        ]
+        Resource = [
+          "arn:aws:ec2:ap-southeast-1:824090261131:instance/*",
+          "arn:aws:ssm:ap-southeast-1::document/AWS-StartSSHSession",
+          "arn:aws:ssm:ap-southeast-1:824090261131:document/SSM-SessionManagerRunShell"
+        ]
+      }
+    ]
+  })
+}
