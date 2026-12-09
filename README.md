@@ -78,7 +78,7 @@ ansible-playbook -i inventory.ini playbooks/install-docker.yml
 ansible-playbook -i inventory.ini playbooks/deploy-app.yml
 
 # Deploy Prometheus & Grafana to the monitoring server
-ansible-playbook -i inventory.ini playbooks/deploy-monitoring.yml
+ansible-playbook -i inventory.ini playbooks/deploy-monitoring.yml -e "cloudflare_tunnel_token=eyJhIjoi...YOUR_ACTUAL_TOKEN..."
 ```
 
 ### Step 6: Access Grafana
@@ -93,14 +93,14 @@ Then open your browser to `http://localhost:3000` (admin/admin). The Prometheus 
 (To the evaluator: Please see the attached screenshots for proof of the implemented criteria).
 
 1. CI/CD Pipeline Success
-Push Image to ECR
-![img.png](img.png)
+   Push Image to ECR
+   ![/assets/img.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img.png)
 Ansible deploy
-![img_1.png](img_1.png)
+   ![/assets/img_1.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_1.png)
 2. Application Live on Cloudflare Domain
 screenshot of web.hey-syafiqah.my
-![img_2.png](img_2.png)
+   ![/assets/img_2.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_2.png)
 3. Grafana Dashboard Metrics
-![img_3.png](img_3.png)
+   ![/assets/img_3.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_3.png)
 4. Cloudflare Tunnel Active
-![img_4.png](img_4.png)
+   ![/assets/img_4.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_4.png)
