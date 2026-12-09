@@ -94,13 +94,13 @@ Then open your browser to `http://localhost:3000` (admin/admin). The Prometheus 
 
 1. CI/CD Pipeline Success
    Push Image to ECR
-   ![/assets/img.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img.png)
+![img.png](assets/img.png)
 Ansible deploy
-   ![/assets/img_1.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_1.png)
+![img_1.png](assets/img_1.png)
 2. Application Live on Cloudflare Domain
 screenshot of web.hey-syafiqah.my
-   ![/assets/img_2.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_2.png)
+![img_2.png](assets/img_2.png)
 3. Grafana Dashboard Metrics
-   ![/assets/img_3.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_3.png)
+![img_3.png](assets/img_3.png)
 4. Cloudflare Tunnel Active
-   ![/assets/img_4.png](/Users/promobile/devOps/devops-bootcamp-project/assets/img_4.png)
+![img_4.png](assets/img_4.png)
