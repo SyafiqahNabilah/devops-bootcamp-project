@@ -1,7 +1,7 @@
 # DevOps Final Project - Infratify
 
 ## 📖 Project Overview
-This repository contains the complete Infrastructure as Code (IaC), configuration management, and CI/CD pipelines for the DevOps Bootcamp Final Project.
+This repository contains the complete Infrastructure as Code (IaC), configuration management, CI/CD pipelines, and monitoring stack for the DevOps Bootcamp Final Project.
 
 The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) using **Ubuntu 24.04** instances.
 
@@ -16,24 +16,30 @@ The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) using 
 
 **Grafana Login:**
 *   **Username:** `admin`
-*   **Password:** `admin` *(Change this if you updated it during setup)*
+*   **Password:** `admin` 
+
+*   **Grafana Dashboard JSON**: The exported configuration is available at [grafana-dashboard.json](assets/grafana-dashboard.json) for reproducibility.
 
 ---
 
 ## 🏗️ Architecture & Tech Stack
 *   **VPC**: `devops-vpc` (10.0.0.0/24) with public and private subnets.
 *   **Compute**: 3 EC2 Instances (Web Server, Ansible Controller, Monitoring Server).
-*   **Security**: EC2 Instance Connect Endpoint (EICE) for secure, keyless SSH access (no open Port 22 to the internet).
+*   **Security**: EC2 Instance Connect Endpoint (EICE) for secure, keyless SSH access.
 *   **Registry**: Amazon ECR for storing private Docker images.
 *   **CI/CD**: GitHub Actions for automated Terraform deployment, Docker image building, and SSM-based Ansible deployment.
 *   **Monitoring**: Prometheus and Grafana running via Docker Compose, exposed via Cloudflare Tunnel.
 
 ---
-## 🔒 Connection Methods
-*   **Ansible Controller to Web/Monitoring Servers**: Uses **AWS Systems Manager (SSM)**. No SSH keys are used between the servers.
+
+## 🔒 Connection & Security Methods
+*   **Ansible Controller to Web/Monitoring Servers**: Uses **AWS Systems Manager (SSM)**. No SSH keys are used between the servers for deployment.
 *   **Developer to Servers**: Uses **EC2 Instance Connect Endpoint (EICE)** for secure, keyless access from the laptop.
+*   **Secrets Management**: Cloudflare Tunnel tokens are securely fetched from **AWS SSM Parameter Store** during Ansible execution (`SecureString`).
 *   *Note on Security Groups*: Port 22 is open in the Security Groups for `10.0.0.0/24` to fulfill the Infrastructure Rubric (Slide 4), but it is **not used** for deployment since Ansible uses SSM.
+
 ---
+
 ## 🚀 How to Rebuild Everything from Scratch
 *(Use this guide if the infrastructure was destroyed to save AWS costs).*
 
@@ -94,7 +100,6 @@ Then open your browser to `http://localhost:3000` (admin/admin). The Prometheus 
 
 ---
 📸 Screenshots (Proof of Work)
-(To the evaluator: Please see the attached screenshots for proof of the implemented criteria).
 
 1. CI/CD Pipeline Success
    Push Image to ECR
@@ -108,3 +113,6 @@ screenshot of web.hey-syafiqah.my
 ![img_3.png](assets/img_3.png)
 4. Cloudflare Tunnel Active
 ![img_4.png](assets/img_4.png)
+5. Ansible via AWS SSM (No Port 22)
+(Screenshot showing ansible all -i inventory.ini -m ping succeeding via SSM)
+![img_5.png](assets/img_5.png)
