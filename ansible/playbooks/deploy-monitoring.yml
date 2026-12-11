@@ -1,4 +1,7 @@
 ---
+# ==========================================
+# PLAY 1: Web Server ONLY
+# ==========================================
 - name: Deploy Node Exporter to Web Server
   hosts: web
   become: yes
@@ -12,24 +15,28 @@
         ports:
           - "9100:9100"
 
-    - name: Start Monitoring Stack with Docker Compose
-      community.docker.docker_compose_v2:
-        project_src: /home/ubuntu/monitoring
-        state: present
-
+# ==========================================
+# PLAY 2: Monitoring Server ONLY
+# ==========================================
 - name: Deploy Prometheus and Grafana to Monitoring Server
   hosts: monitoring
   become: yes
   tasks:
+    - name: Retrieve Cloudflare Tunnel Token from SSM
+      ansible.builtin.set_fact:
+        cloudflare_tunnel_token: "{{ lookup('amazon.aws.ssm_parameter', '/devops-bootcamp-2026/tunnel-token', region='ap-southeast-1') }}"
+      no_log: true
+
     - name: Create monitoring directory
-      file:
+      ansible.builtin.file:
         path: /home/ubuntu/monitoring
         state: directory
         owner: ubuntu
         group: ubuntu
+        mode: '0755'
 
     - name: Copy docker-compose and prometheus config
-      copy:
+      ansible.builtin.copy:
         src: "../../monitoring/{{ item }}"
         dest: "/home/ubuntu/monitoring/{{ item }}"
         owner: ubuntu
@@ -37,13 +44,16 @@
       loop:
         - docker-compose.yml
         - prometheus.yml
+
     - name: Generate .env file for Cloudflare Tunnel
-      template:
+      ansible.builtin.template:
         src: "../templates/env.j2"
         dest: "/home/ubuntu/monitoring/.env"
         owner: ubuntu
         group: ubuntu
+
+    # FIXED IDEMPOTENCY: Using community.docker instead of shell
     - name: Start Monitoring Stack with Docker Compose
-      shell: |
-        cd /home/ubuntu/monitoring
-        docker compose up -d
+      community.docker.docker_compose_v2:
+        project_src: /home/ubuntu/monitoring
+        state: present
