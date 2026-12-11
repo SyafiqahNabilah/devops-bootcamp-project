@@ -7,31 +7,28 @@
     aws_region: "ap-southeast-1"
 
   tasks:
-    - name: Install AWS CLI v2
-      shell: |
-        curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-        apt-get install -y unzip
-        unzip -o awscliv2.zip
-        sudo ./aws/install --update
-        rm -rf aws awscliv2.zip
-      args:
-        creates: /usr/local/bin/aws
+    - name: Ensure AWS CLI is installed
+      apt:
+        name: awscli
+        state: present
+        update_cache: yes
 
     - name: Authenticate Docker to ECR
       shell: |
         aws ecr get-login-password --region {{ aws_region }} | docker login --username AWS --password-stdin {{ ecr_repo_url }}
-      register: ecr_login
+      changed_when: false
 
     - name: Pull the latest image from ECR
-      shell: |
-        docker pull {{ ecr_repo_url }}:latest
-      register: docker_pull
-
-    - name: Stop and remove existing container (if running)
-      shell: |
-        docker stop ship-app || true
-        docker rm ship-app || true
+      community.docker.docker_image:
+        name: "{{ ecr_repo_url }}:latest"
+        source: pull
+        force_source: true
 
     - name: Run the new container on port 80
-      shell: |
-        docker run -d --name ship-app --restart always -p 80:80 {{ ecr_repo_url }}:latest
+      community.docker.docker_container:
+        name: ship-app
+        image: "{{ ecr_repo_url }}:latest"
+        state: started
+        restart_policy: always
+        ports:
+          - "80:80"

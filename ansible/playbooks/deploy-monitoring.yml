@@ -4,10 +4,18 @@
   become: yes
   tasks:
     - name: Run Node Exporter container
-      shell: |
-        docker stop node-exporter || true
-        docker rm node-exporter || true
-        docker run -d --name node-exporter --restart always -p 9100:9100 prom/node-exporter:latest
+      community.docker.docker_container:
+        name: node-exporter
+        image: prom/node-exporter:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "9100:9100"
+
+    - name: Start Monitoring Stack with Docker Compose
+      community.docker.docker_compose_v2:
+        project_src: /home/ubuntu/monitoring
+        state: present
 
 - name: Deploy Prometheus and Grafana to Monitoring Server
   hosts: monitoring

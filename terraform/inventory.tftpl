@@ -1,0 +1,9 @@
+[web]
+${web_server_ip}
+
+[monitoring]
+${monitoring_server_ip}
+
+[all:vars]
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+ansible_user=ubuntu

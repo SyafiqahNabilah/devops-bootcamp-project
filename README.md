@@ -29,7 +29,11 @@ The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) using 
 *   **Monitoring**: Prometheus and Grafana running via Docker Compose, exposed via Cloudflare Tunnel.
 
 ---
-
+## 🔒 Connection Methods
+*   **Ansible Controller to Web/Monitoring Servers**: Uses **AWS Systems Manager (SSM)**. No SSH keys are used between the servers.
+*   **Developer to Servers**: Uses **EC2 Instance Connect Endpoint (EICE)** for secure, keyless access from the laptop.
+*   *Note on Security Groups*: Port 22 is open in the Security Groups for `10.0.0.0/24` to fulfill the Infrastructure Rubric (Slide 4), but it is **not used** for deployment since Ansible uses SSM.
+---
 ## 🚀 How to Rebuild Everything from Scratch
 *(Use this guide if the infrastructure was destroyed to save AWS costs).*
 
@@ -42,7 +46,7 @@ terraform apply -auto-approve
 ```
 *Note: This creates the VPC, EC2 instances, ECR repo, and EICE endpoint.*
 
-### Step 2: Connect to Ansible Controller & Setup SSH
+### Step 2: Connect to Ansible Controller & Setup
 1. Connect to the Ansible Controller via EICE:
    ```bash
    aws ec2-instance-connect ssh --instance-id i-0dc8cf2f1a25cff20 --connection-type eice --os-user ubuntu
