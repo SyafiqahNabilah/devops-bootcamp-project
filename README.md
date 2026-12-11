@@ -49,7 +49,7 @@ terraform apply -auto-approve
 ### Step 2: Connect to Ansible Controller & Setup
 1. Connect to the Ansible Controller via EICE:
    ```bash
-   aws ec2-instance-connect ssh --instance-id i-0dc8cf2f1a25cff20 --connection-type eice --os-user ubuntu
+   aws ec2-instance-connect ssh --instance-id <instance-id> --connection-type eice --os-user ubuntu
    ```
 2. Generate a new SSH key on the controller:
    ```bash

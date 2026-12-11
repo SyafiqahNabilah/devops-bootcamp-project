@@ -96,3 +96,20 @@ resource "aws_iam_role_policy" "ssm_session_policy" {
     ]
   })
 }
+
+# 8. Allow EC2 to read the Cloudflare Tunnel Token from SSM
+resource "aws_iam_role_policy" "ssm_parameter_read_policy" {
+  name = "ssm-parameter-read-policy"
+  role = aws_iam_role.ec2_ssm_ecr_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "ssm:GetParameter"
+        Resource = "arn:aws:ssm:ap-southeast-1:824090261131:parameter/devops-bootcamp-2026/tunnel-token"
+      }
+    ]
+  })
+}
