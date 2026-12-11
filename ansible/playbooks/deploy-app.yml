@@ -7,12 +7,21 @@
     aws_region: "ap-southeast-1"
 
   tasks:
+    # 1. Install unzip (required for AWS CLI installer)
+    - name: Ensure unzip is installed
+      ansible.builtin.apt:
+        name: unzip
+        state: present
+        update_cache: yes
+
+    # 2. Check if AWS CLI is already installed
     - name: Check if AWS CLI is already installed
       ansible.builtin.command: aws --version
       register: aws_cli_check
       failed_when: false
       changed_when: false
 
+    # 3. Download AWS CLI v2 installer
     - name: Download AWS CLI v2 installer
       ansible.builtin.get_url:
         url: "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip"
@@ -20,6 +29,7 @@
         mode: '0644'
       when: aws_cli_check.rc != 0
 
+    # 4. Unarchive AWS CLI v2
     - name: Unarchive and install AWS CLI v2
       ansible.builtin.unarchive:
         src: "/tmp/awscliv2.zip"
@@ -27,23 +37,27 @@
         remote_src: yes
       when: aws_cli_check.rc != 0
 
+    # 5. Run AWS CLI installer
     - name: Run AWS CLI installer
       ansible.builtin.command:
         cmd: "/tmp/aws/install --update"
         creates: "/usr/local/bin/aws"
       when: aws_cli_check.rc != 0
 
+    # 6. Authenticate Docker to ECR
     - name: Authenticate Docker to ECR
-      shell: |
+      ansible.builtin.shell: |
         aws ecr get-login-password --region {{ aws_region }} | docker login --username AWS --password-stdin {{ ecr_repo_url }}
       changed_when: false
 
+    # 7. Pull the latest image from ECR
     - name: Pull the latest image from ECR
       community.docker.docker_image:
         name: "{{ ecr_repo_url }}:latest"
         source: pull
         force_source: true
 
+    # 8. Run the new container on port 80
     - name: Run the new container on port 80
       community.docker.docker_container:
         name: ship-app
