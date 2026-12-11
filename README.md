@@ -15,8 +15,8 @@ The infrastructure is deployed in AWS Region `ap-southeast-1` (Singapore) using 
 *   **GitHub Pages URL**: [https://SyafiqahNabilah.github.io/devops-bootcamp-project/](https://SyafiqahNabilah.github.io/devops-bootcamp-project/)
 
 **Grafana Login:**
-*   **Username:** `admin`
-*   **Password:** `admin` 
+*   **Username:** `read_user`
+*   **Password:** inside LMS Intratify
 
 *   **Grafana Dashboard JSON**: The exported configuration is available at [grafana-dashboard.json](assets/grafana-dashboard.json) for reproducibility.
 
@@ -88,7 +88,7 @@ ansible-playbook -i inventory.ini playbooks/install-docker.yml
 ansible-playbook -i inventory.ini playbooks/deploy-app.yml
 
 # Deploy Prometheus & Grafana to the monitoring server
-ansible-playbook -i inventory.ini playbooks/deploy-monitoring.yml -e "cloudflare_tunnel_token=eyJhIjoi...YOUR_ACTUAL_TOKEN..."
+ansible-playbook -i inventory.ini playbooks/deploy-monitoring.yml
 ```
 
 ### Step 6: Access Grafana
